@@ -35,7 +35,7 @@
   <circle cx="46" cy="26" r="6" fill="#ffbd2e"/>
   <circle cx="66" cy="26" r="6" fill="#27c93f"/>
 
-  <!-- Main Title & Subtitle -->
+  <!-- Main Title &amp; Subtitle -->
   <text x="96" y="27" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="bold">Unlimited OCR // Private 100% Offline Document Intelligence</text>
   <text x="96" y="42" fill="#64748b" font-family="monospace" font-size="11">Local Desktop OCR Application for Financial Documents &amp; Tables</text>
 
@@ -74,7 +74,7 @@
   <text x="80" y="243" fill="#38bdf8" font-family="monospace" font-size="10">Document Header [100% Confidence]</text>
 
   <rect x="70" y="258" width="360" height="40" fill="#34d399" opacity="0.2"/>
-  <text x="80" y="280" fill="#34d399" font-family="monospace" font-size="10">Paragraph Body Text & Footnotes [99.4% Confidence]</text>
+  <text x="80" y="280" fill="#34d399" font-family="monospace" font-size="10">Paragraph Body Text &amp; Footnotes [99.4% Confidence]</text>
 
   <rect x="70" y="308" width="360" height="40" fill="#a78bfa" opacity="0.25"/>
   <text x="80" y="330" fill="#a78bfa" font-family="monospace" font-size="10">Financial Multi-Column Table Grid [Exported to CSV]</text>

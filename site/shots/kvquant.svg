@@ -35,7 +35,7 @@
   <circle cx="46" cy="26" r="6" fill="#ffbd2e"/>
   <circle cx="66" cy="26" r="6" fill="#27c93f"/>
 
-  <!-- Main Title & Subtitle -->
+  <!-- Main Title &amp; Subtitle -->
   <text x="96" y="27" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="bold">KVQuant // 70-Billion Parameter Attention Memory Compressor</text>
   <text x="96" y="42" fill="#64748b" font-family="monospace" font-size="11">Non-Uniform 2-Bit Key-Value Cache Quantization for Consumer Hardware</text>
 
@@ -94,7 +94,7 @@
 
   <rect x="515" y="225" width="230" height="42" rx="6" fill="#0f172a" stroke="#1e293b"/>
   <text x="528" y="243" fill="#fbbf24" font-family="-apple-system, sans-serif" font-size="11" font-weight="bold">32,000 Token Context Window</text>
-  <text x="528" y="258" fill="#94a3b8" font-family="-apple-system, sans-serif" font-size="10">2.1x faster token decoding on Apple Silicon & Intel</text>
+  <text x="528" y="258" fill="#94a3b8" font-family="-apple-system, sans-serif" font-size="10">2.1x faster token decoding on Apple Silicon &amp; Intel</text>
 
   <!-- Bottom Takeaway Banner -->
   <rect x="26" y="396" width="748" height="48" rx="6" fill="#0d1420" stroke="#1d283a"/>

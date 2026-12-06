@@ -13,7 +13,7 @@ const make = (tag, className, text) => {
   return node;
 };
 
-export function createArchive(host, themes, { stats = {}, thumbs = {}, current = "", viewport, onPick = () => {}, groupBy = (data) => data?.created?.slice(0, 7) || "—", lightbox = null } = {}) {
+export function createArchive(host, themes, { stats = {}, thumbs = {}, current = "", viewport, onPick = () => {}, groupBy = (data) => data?.created?.slice(0, 7) || "—", sort = true, lightbox = null } = {}) {
   const box = make("div", "arc");
   const inner = make("div", "arc-inner");
   const wire = document.createElementNS(SVG, "svg");
@@ -24,7 +24,7 @@ export function createArchive(host, themes, { stats = {}, thumbs = {}, current =
   host.replaceChildren(box);
 
   const dated = themes.map((theme) => ({ theme, data: stats[theme.repo.split("/").pop()] }));
-  dated.sort((a, b) => (b.data?.created || "").localeCompare(a.data?.created || "") || a.theme.name.localeCompare(b.theme.name));
+  if (sort) dated.sort((a, b) => (b.data?.created || "").localeCompare(a.data?.created || "") || a.theme.name.localeCompare(b.theme.name));
   const groups = [];
   for (const item of dated) {
     const month = groupBy(item.data, item.theme);

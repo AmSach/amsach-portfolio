@@ -35,7 +35,7 @@
   <circle cx="46" cy="26" r="6" fill="#ffbd2e"/>
   <circle cx="66" cy="26" r="6" fill="#27c93f"/>
 
-  <!-- Main Title & Subtitle -->
+  <!-- Main Title &amp; Subtitle -->
   <text x="96" y="27" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="bold">Latency Engine // Sub-Microsecond HFT Arbitrage System</text>
   <text x="96" y="42" fill="#64748b" font-family="monospace" font-size="11">C++20 Lock-Free Order Book Processing &amp; Cross-Venue Execution</text>
 
@@ -66,7 +66,7 @@
   <!-- Center Visual Display Area -->
   <rect x="26" y="160" width="748" height="226" rx="8" fill="#0b0e14" stroke="#192231"/>
   <!-- Left: Nanosecond Speed Waveform -->
-  <text x="50" y="195" fill="#f1f5f9" font-family="-apple-system, sans-serif" font-size="13" font-weight="bold">Order Book Feed & Trade Latency (Nanoseconds)</text>
+  <text x="50" y="195" fill="#f1f5f9" font-family="-apple-system, sans-serif" font-size="13" font-weight="bold">Order Book Feed &amp; Trade Latency (Nanoseconds)</text>
   
   <line x1="60" y1="330" x2="460" y2="330" stroke="#334155"/>
   <polyline points="70,300 130,270 190,290 250,230 310,250 370,195 430,210" fill="none" stroke="url(#emeraldGlow)" stroke-width="3"/>

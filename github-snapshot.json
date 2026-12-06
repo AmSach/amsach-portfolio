@@ -6,7 +6,7 @@
   "total": 124,
   "own": 124,
   "marketplace": 0,
-  "repositoryCount": 118,
+  "repositoryCount": 117,
   "scope": "Public owned non-fork repositories",
   "repositories": [
    {
@@ -22,9 +22,9 @@
     "extra": false
    },
    {
-    "name": "AmSach/kvquant",
-    "url": "https://github.com/AmSach/kvquant",
-    "stars": 7,
+    "name": "AmSach/middleout-lattice",
+    "url": "https://github.com/AmSach/middleout-lattice",
+    "stars": 1,
     "extra": false
    },
    {
@@ -34,80 +34,20 @@
     "extra": false
    },
    {
-    "name": "AmSach/stegachirp",
-    "url": "https://github.com/AmSach/stegachirp",
-    "stars": 3,
-    "extra": false
-   },
-   {
-    "name": "AmSach/bitforge",
-    "url": "https://github.com/AmSach/bitforge",
-    "stars": 2,
-    "extra": false
-   },
-   {
-    "name": "AmSach/Agada",
-    "url": "https://github.com/AmSach/Agada",
-    "stars": 1,
-    "extra": false
-   },
-   {
-    "name": "AmSach/causal-clock",
-    "url": "https://github.com/AmSach/causal-clock",
-    "stars": 1,
-    "extra": false
-   },
-   {
     "name": "AmSach/CMF-Infinity",
     "url": "https://github.com/AmSach/CMF-Infinity",
     "stars": 1,
     "extra": false
    },
    {
-    "name": "AmSach/datapop",
-    "url": "https://github.com/AmSach/datapop",
-    "stars": 1,
-    "extra": false
-   },
-   {
-    "name": "AmSach/entropic-pegasus",
-    "url": "https://github.com/AmSach/entropic-pegasus",
-    "stars": 1,
+    "name": "AmSach/kvquant",
+    "url": "https://github.com/AmSach/kvquant",
+    "stars": 7,
     "extra": false
    },
    {
     "name": "AmSach/kernelweave",
     "url": "https://github.com/AmSach/kernelweave",
-    "stars": 1,
-    "extra": false
-   },
-   {
-    "name": "AmSach/Lingua",
-    "url": "https://github.com/AmSach/Lingua",
-    "stars": 1,
-    "extra": false
-   },
-   {
-    "name": "AmSach/llm-foundry",
-    "url": "https://github.com/AmSach/llm-foundry",
-    "stars": 1,
-    "extra": false
-   },
-   {
-    "name": "AmSach/middleout-lattice",
-    "url": "https://github.com/AmSach/middleout-lattice",
-    "stars": 1,
-    "extra": false
-   },
-   {
-    "name": "AmSach/mosaic-compress",
-    "url": "https://github.com/AmSach/mosaic-compress",
-    "stars": 1,
-    "extra": false
-   },
-   {
-    "name": "AmSach/NeuroShell",
-    "url": "https://github.com/AmSach/NeuroShell",
     "stars": 1,
     "extra": false
    },
@@ -118,20 +58,80 @@
     "extra": false
    },
    {
-    "name": "AmSach/sentience",
-    "url": "https://github.com/AmSach/sentience",
-    "stars": 1,
-    "extra": false
-   },
-   {
     "name": "AmSach/SignalHop",
     "url": "https://github.com/AmSach/SignalHop",
     "stars": 1,
     "extra": false
    },
    {
+    "name": "AmSach/bitforge",
+    "url": "https://github.com/AmSach/bitforge",
+    "stars": 2,
+    "extra": false
+   },
+   {
+    "name": "AmSach/entropic-pegasus",
+    "url": "https://github.com/AmSach/entropic-pegasus",
+    "stars": 1,
+    "extra": false
+   },
+   {
+    "name": "AmSach/sentience",
+    "url": "https://github.com/AmSach/sentience",
+    "stars": 1,
+    "extra": false
+   },
+   {
+    "name": "AmSach/llm-foundry",
+    "url": "https://github.com/AmSach/llm-foundry",
+    "stars": 1,
+    "extra": false
+   },
+   {
+    "name": "AmSach/Lingua",
+    "url": "https://github.com/AmSach/Lingua",
+    "stars": 1,
+    "extra": false
+   },
+   {
+    "name": "AmSach/stegachirp",
+    "url": "https://github.com/AmSach/stegachirp",
+    "stars": 3,
+    "extra": false
+   },
+   {
+    "name": "AmSach/mosaic-compress",
+    "url": "https://github.com/AmSach/mosaic-compress",
+    "stars": 1,
+    "extra": false
+   },
+   {
+    "name": "AmSach/causal-clock",
+    "url": "https://github.com/AmSach/causal-clock",
+    "stars": 1,
+    "extra": false
+   },
+   {
     "name": "AmSach/WhisperBridge",
     "url": "https://github.com/AmSach/WhisperBridge",
+    "stars": 1,
+    "extra": false
+   },
+   {
+    "name": "AmSach/datapop",
+    "url": "https://github.com/AmSach/datapop",
+    "stars": 1,
+    "extra": false
+   },
+   {
+    "name": "AmSach/NeuroShell",
+    "url": "https://github.com/AmSach/NeuroShell",
+    "stars": 1,
+    "extra": false
+   },
+   {
+    "name": "AmSach/Agada",
+    "url": "https://github.com/AmSach/Agada",
     "stars": 1,
     "extra": false
    }
@@ -141,7 +141,7 @@
   "from": "2026-01-01",
   "to": "2026-11-26",
   "year": 2026,
-  "total": 1079,
+  "total": 1083,
   "source": "GitHub GraphQL contributionCalendar",
   "days": [
    {

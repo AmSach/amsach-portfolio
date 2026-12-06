@@ -139,7 +139,7 @@ const about = (() => {
 
 const MORE = new Set(content.more || []);
 const OMARCHY = new Set();
-const projectEntries = content.projects.map((project) => ({ id: project.repo, label: project.repo, kind: "project", data: project, parent: MORE.has(project.repo) ? "more" : OMARCHY.has(project.repo) ? "omarchy" : null }));
+const projectEntries = content.projects.map((project) => ({ id: project.repo, label: project.rank && !MORE.has(project.repo) ? `#${project.rank} ${project.repo}` : project.repo, kind: "project", data: project, parent: MORE.has(project.repo) ? "more" : OMARCHY.has(project.repo) ? "omarchy" : null }));
 const children = projectEntries.filter((entry) => entry.parent);
 const childrenOf = (id) => children.filter((entry) => entry.parent === id);
 const shipped = themes.filter((theme) => theme.included);
@@ -147,6 +147,7 @@ const entries = [
   { id: "about", label: "whoami", kind: "about", tile: "about" },
   ...projectEntries.filter((entry) => !entry.parent),
   { id: "work", label: "work/", kind: "work", tile: "work" },
+  ...(content.oss ? [{ id: "oss", label: "oss/", kind: "oss", tile: "work" }] : []),
   { id: "talks", label: "talks/", kind: "talks", tile: "talks" },
   ...(childrenOf("more").length ? [{ id: "more", label: "more/", kind: "more" }] : []),
   ...(stack ? [{ id: "stack", label: "stack/", kind: "stack", tile: "stack" }] : []),
@@ -300,9 +301,10 @@ function room(used) {
 function projectSpec(project) {
   const { share, note } = starShare(project.stars || 0);
   const out = [
-    { segments: [[project.repo, "md-h md-h1"]] },
+    { segments: [project.rank ? [`#${project.rank} · `, "t-dim"] : "", [project.repo, "md-h md-h1"]] },
     ...(project.description ? [{ segments: [project.description], className: "t-dim" }] : []),
     { segments: [" "] },
+    ...(project.rank ? [{ segments: [[pad("rank"), "t-key"], [("#" + project.rank).padStart(6), "md-num"], ["  " + (project.tcs ? project.tcs + "/100  " : "") + (project.tier || ""), "t-dim"]] }] : []),
     fact("stars", project.stars, ["  ", ...gauge(share / 100, 17 + note.length), ...(note ? [[note, "t-dim"]] : [])]),
     fact("forks", project.forks),
     fact("watch", project.watchers),
@@ -352,8 +354,9 @@ function aboutSpec() {
         cmd: `fetch ${about.name}`,
         out: [
           fact("followers", snapshot.followers),
-          fact("stars", snapshot.stars.total, [[`  own ${fmt(snapshot.stars.own)} · marketplace ${fmt(snapshot.stars.marketplace)}`, "t-dim"]]),
-          fact("repos", snapshot.stars.repositoryCount),
+          fact("stars", snapshot.stars.total, [[`  own ${fmt(snapshot.stars.own)} · top 16 on wheel · ${childrenOf("more").length} in more/`, "t-dim"]]),
+          fact("repos", snapshot.stars.repositoryCount, [["  public non-fork systems ranked by complexity", "t-dim"]]),
+          fact("oss", content.oss?.mergedCount || 59, [["  merged PRs (tensorflow, Dism++, paper-search) · " + (content.oss?.openCount || 65) + " open (vscode)", "t-dim"]]),
           fact("contribs", snapshot.contributions.total, [[`  ${snapshot.contributions.from} → ${snapshot.contributions.to}`, "t-dim"]]),
         ],
       },
@@ -466,6 +469,34 @@ function workSpec() {
   };
 }
 
+function ossSpec() {
+  const oss = content.oss || { merged: [], open: [], mergedCount: 0, openCount: 0, reposCount: 0 };
+  const starFmt = (s) => (s >= 1000 ? `${(s / 1000).toFixed(1)}k*` : s ? `${s}*` : "-");
+  const prLines = (prs, badge) =>
+    prs.flatMap((pr) => [
+      { segments: [[starFmt(pr.stars).padEnd(8), "md-num"], [pr.repo + " ", "t-key"], ["#" + pr.number, "", pr.url], ["  " + badge, "t-dim"]] },
+      { segments: [["        "], [pr.title || ""]], className: "t-hang" },
+    ]);
+  const topMerged = (oss.merged || []).slice(0, 16);
+  const topOpen = (oss.open || []).slice(0, 10);
+  return {
+    cwd: "~/oss",
+    branch: null,
+    blocks: [
+      {
+        cmd: "fetch oss/",
+        out: [
+          fact("merged", oss.mergedCount || (oss.merged || []).length, [[`  across ${oss.reposCount || 0} upstream repos (sorted by repo fame)`, "t-dim"]]),
+          fact("open", oss.openCount || (oss.open || []).length, [["  active upstream PRs (vscode, lottie-web, semgrep, gopls)", "t-dim"]]),
+        ],
+      },
+      { cmd: "git log --sort=stars merged/ | head -n 16", out: prLines(topMerged, "MERGED") },
+      { cmd: "git log --sort=stars open/ | head -n 10", out: prLines(topOpen, "OPEN") },
+      { cmd: "open github.com/AmSach#upstream-open-source-sorted-by-repo-scale", link: { text: `full ledger of ${oss.mergedCount || 59} merged + ${oss.openCount || 65} open PRs`, href: "https://github.com/AmSach#upstream-open-source-sorted-by-repo-scale" } },
+    ],
+  };
+}
+
 function talksSpec() {
   const list = content.talks || [];
   const out = list.flatMap((talk) => [
@@ -501,12 +532,13 @@ function talksSpec() {
 }
 
 function moreSpec() {
-  const list = childrenOf("more").map((entry) => entry.data);
+  const list = childrenOf("more").map((entry) => entry.data).sort((a, b) => (a.rank ?? 999) - (b.rank ?? 999));
   const stars = list.reduce((sum, project) => sum + (project.stars || 0), 0);
   const { share, note } = starShare(stars);
   const dates = list.map((project) => project.created).filter(Boolean).sort();
   const pushed = list.map((project) => project.pushed).filter(Boolean).sort();
   const out = [
+    fact("projects", list.length, [["  ranked #17 -> #" + (list.at(-1)?.rank || list.length), "t-dim"]]),
     fact("stars", stars, ["  ", ...gauge(share / 100, 17 + note.length), ...(note ? [[note, "t-dim"]] : [])]),
     fact("forks", list.reduce((sum, project) => sum + (project.forks || 0), 0)),
     { segments: [[pad("since"), "t-key"], month(dates[0]), ["  pushed ", "t-dim"], month(pushed.at(-1))] },
@@ -519,12 +551,23 @@ function moreSpec() {
       {
         cmd: "git log --graph more/",
         mount(host) {
-          const cards = list.map((project) => ({ repo: project.repo, slug: project.repo, name: project.repo, description: project.description || "", included: false, palette: [], note: [project.language, project.license].filter(Boolean).join(" · ") }));
+          const cards = list.map((project) => ({
+            repo: project.repo,
+            slug: project.repo,
+            name: project.rank ? `#${project.rank} ${project.repo}` : project.repo,
+            description: project.description || "",
+            included: false,
+            palette: [],
+            tier: project.tier || "Other",
+            note: [project.tcs ? `TCS ${project.tcs}/100` : null, project.language].filter(Boolean).join(" · "),
+          }));
           const archive = createArchive(host, cards, {
             stats: Object.fromEntries(list.map((project) => [project.repo, { stars: project.stars || 0, forks: project.forks || 0, created: project.created, pushed: project.pushed }])),
             thumbs: Object.fromEntries(list.map((project) => [project.repo, project.images[0]?.file])),
             current: lastChild,
             viewport: buffer,
+            sort: false,
+            groupBy: (data, card) => card.tier || month(data?.created),
             onPick(card) {
               goTo(entries.find((entry) => entry.id === card.slug));
             },
@@ -539,6 +582,7 @@ function moreSpec() {
 
 function textOf(entry) {
   if (entry.kind === "work") return (content.work || []).map((item) => `${item.title} ${item.org || ""} ${item.desc || ""}`).join(" ");
+  if (entry.kind === "oss") return [...(content.oss?.merged || []), ...(content.oss?.open || [])].map((p) => `${p.repo} ${p.title}`).join(" ");
   if (entry.kind === "talks") return (content.talks || []).map((item) => `${item.name} ${item.place} ${item.desc || ""}`).join(" ");
   if (entry.kind === "more") return childrenOf("more").map((child) => `${child.data.repo} ${child.data.description || ""}`).join(" ");
   if (entry.kind === "project") return [entry.data.repo, entry.data.description, entry.data.language, entry.data.lines.join(" ")].join(" ");
@@ -550,14 +594,15 @@ function textOf(entry) {
 function barView(entry) {
   if (entry.kind === "project") {
     const p = entry.data;
-    return [["STARS", fmt(p.stars)], ["FORKS", fmt(p.forks ?? 0)], ["WATCH", fmt(p.watchers ?? 0)]];
+    return [...(p.rank ? [["RANK", `#${p.rank}`]] : []), ["STARS", fmt(p.stars)], ["COMMITS", fmt(p.commits ?? 0)]];
   }
   if (entry.kind === "themes") return [["THEMES", String(themes.length)], ["BUILT-IN", String(themes.filter((theme) => theme.included).length)]];
-  if (entry.kind === "work") return [["ROLES", String((content.work || []).filter((item) => item.kind !== "talk").length)], ["SINCE", "2021"], ["NOW", "ALBY"]];
-  if (entry.kind === "talks") return [["TALKS", String((content.talks || []).length)], ["COUNTRIES", "4"], ["SINCE", "2022"]];
+  if (entry.kind === "work") return [["ROLES", String((content.work || []).filter((item) => item.kind !== "talk").length)], ["SINCE", "2021"], ["NOW", "IIFT · 180DC"]];
+  if (entry.kind === "oss") return [["MERGED", String(content.oss?.mergedCount || 59)], ["OPEN", String(content.oss?.openCount || 65)]];
+  if (entry.kind === "talks") return [["EVENTS", String((content.talks || []).length)], ["SINCE", "2025"]];
   if (entry.kind === "more") return [["PROJECTS", String(childrenOf("more").length)]];
   if (entry.kind === "stack") return [["LANGS", String(stack.languages.length)], ["TOOLS", String(stack.tools.length)], ["AI", String(stack.ai?.length ?? 0)]];
-  return [["REPOS", fmt(snapshot.stars.repositoryCount)], ["STARS", fmt(snapshot.stars.total)], ["FOLLOWERS", fmt(snapshot.followers)]];
+  return [["REPOS", fmt(snapshot.stars.repositoryCount)], ["OSS", String(content.oss?.mergedCount || 59)], ["STARS", fmt(snapshot.stars.total)]];
 }
 
 function open(entry) {
@@ -596,6 +641,11 @@ function open(entry) {
     winbar.textContent = orgs.length ? `work/ — ${orgs.join(" · ")}` : "work/";
     tabFile.textContent = "/work/";
     terminal.show(workSpec());
+    cleanup = () => terminal.destroy();
+  } else if (entry.kind === "oss") {
+    winbar.textContent = `oss/ — ${content.oss?.mergedCount || 59} merged · ${content.oss?.openCount || 65} open PRs`;
+    tabFile.textContent = "/oss/";
+    terminal.show(ossSpec());
     cleanup = () => terminal.destroy();
   } else if (entry.kind === "talks") {
     winbar.textContent = `talks/ — ${(content.talks || []).length} talks`;
@@ -665,6 +715,7 @@ tabline.addEventListener("click", () => (editor.classList.contains("is-tree-open
 function findEntry(name) {
   const wanted = key(name.replace(/\/README\.md$/i, "").replace(/^~\/Projects\/?/, ""));
   if (!wanted || ["readmemd", "about", "whoami", "home"].includes(wanted)) return entries.find((entry) => entry.kind === "about");
+  if (["rank", "all", "archive"].includes(wanted)) return entries.find((entry) => entry.kind === "more");
   if (["git", "gitlog", "log"].includes(wanted)) return entries.find((entry) => entry.kind === "stack") || entries.find((entry) => entry.kind === "about");
   return entries.find((entry) => key(entry.id) === wanted || key(entry.label) === wanted);
 }
@@ -892,7 +943,7 @@ wheel = createWheel(wheelHost, {
 });
 const moreAt = items.findIndex((item) => item.entry.kind === "more");
 if (moreAt >= 0)
-  triptych(childrenOf("more").map((entry) => entry.data.images[0]?.file).filter(Boolean))
+  triptych(childrenOf("more").map((entry) => entry.data.images[0]?.file).filter(Boolean).slice(0, 3))
     .then((src) => wheel.setSrc(moreAt, src))
     .catch(() => {});
 if (!reduced.matches) await typeCmd(":e ~/Projects", 18);

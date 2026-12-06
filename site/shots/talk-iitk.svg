@@ -75,7 +75,7 @@
   <rect x="290" y="240" width="455" height="90" rx="4" fill="#111622" stroke="#1e2638"/>
   <text x="305" y="265" fill="#4ade80" font-family="monospace" font-size="11" font-weight="bold">Freight Optimization: -18.4% Cost Reduction</text>
   <text x="305" y="285" fill="#94a3b8" font-family="monospace" font-size="10">Mixed-Integer Linear Program solved in 1.4s across 48 warehouse hubs.</text>
-  <text x="305" y="305" fill="#fbbf24" font-family="monospace" font-size="10">IIT Kanpur Techkriti 2nd Runner-up & IIT Delhi Stratagize Finalist.</text>
+  <text x="305" y="305" fill="#fbbf24" font-family="monospace" font-size="10">IIT Kanpur Techkriti 2nd Runner-up &amp; IIT Delhi Stratagize Finalist.</text>
 
   <!-- Status Bar Footer in Right Pane -->
   <rect x="278" y="380" width="480" height="36" rx="4" fill="#0e131d" stroke="#192231"/>
